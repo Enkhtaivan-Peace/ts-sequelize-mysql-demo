@@ -1,0 +1,24 @@
+import connection from "../config/connection"
+import { Express } from "express"
+import colors from 'colors'
+colors.enable()
+
+export const start = async (app:Express, port:number | string): Promise<void> => {
+    try {
+        await connection.sync()
+        app.listen(port, () => {
+            console.log(`Server started on port ${port}`.underline.green)
+        })
+    } catch (error) {
+        console.error(error)
+        process.exit(1)
+    }
+}
+
+export function asyncHandler(callback: Function) {
+    try {
+        callback()
+    } catch( e:any ) {
+        throw new Error(e)
+    }
+}
