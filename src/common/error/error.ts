@@ -1,7 +1,7 @@
-import { Express, NextFunction } from "express";
+import { Express, NextFunction,Response ,Request} from "express";
 
-function errorHandler( err:any, req:any, res:any ) {
-    console.log(err.cyan.underline)
+function errorHandler( err:any, req:Request, res:Response, next:NextFunction ) {
+    console.log(err)
     const error = { ...err };
     error.message = err.message;
     
@@ -33,7 +33,7 @@ function errorHandler( err:any, req:any, res:any ) {
     }
 
     if (error)
-        res.status(err.statusCode || 500).json({
+        res.status( err.statusCode || 500).json({
             success: false,
             error,
         });

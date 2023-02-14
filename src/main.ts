@@ -14,7 +14,6 @@ import { userRoutes } from './entities/user/user.routes'
 import { start } from './utils/core'
 
 const app = express()
-const port = process.env.PORT || 8001
 
 //common middlewares
 file(app, express)
@@ -33,4 +32,5 @@ courseRoutes(app)
 userRoutes(app)
 adminRoutes(app)
 
-void start(app, port)
+const port = process.env.PORT 
+void start(app, port!)
