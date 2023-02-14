@@ -1,10 +1,10 @@
 // @/connection.ts
 import { Sequelize } from 'sequelize-typescript'
 import dotenv from 'dotenv'
-import { Course } from '../entities/course/course.model'
-import { User } from '../entities/user/user.model'
-import { Admin } from '../entities/admin/admin.model'
-import { Category } from '../entities/category/category.model'
+import { Course } from '../../entities/course/course.model'
+import { User } from '../../entities/user/user.model'
+import { Admin } from '../../entities/admin/admin.model'
+import { Category } from '../../entities/category/category.model'
 
 dotenv.config()
 const connection = new Sequelize({
