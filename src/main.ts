@@ -1,14 +1,15 @@
 import express from 'express'
 import { adminRoutes } from './entities/admin/admin.routes'
-const app = express()
-const port = process.env.PORT || 8001
-import { dogRoutes } from './entities/dog/dog.routes'
+import { categoryRoutes } from './entities/category/category.routes'
+import { courseRoutes } from './entities/course/course.routes'
 import { userRoutes } from './entities/user/user.routes'
 import { start } from './utils/core'
-import { runSeeds } from './utils/seed'
 
-dogRoutes(app)
+const app = express()
+const port = process.env.PORT || 8001
+
+categoryRoutes(app)
+courseRoutes(app)
 userRoutes(app)
 adminRoutes(app)
-// runSeeds()
 void start(app, port)

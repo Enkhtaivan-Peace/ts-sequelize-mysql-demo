@@ -1,7 +1,11 @@
-import { faker } from '@faker-js/faker'
+import { Faker, faker } from '@faker-js/faker'
 import { Admin } from '../entities/admin/admin.model'
+import { Category } from '../entities/category/category.model'
+import { Course } from '../entities/course/course.model'
 import { User } from '../entities/user/user.model'
 import { admins } from './seeds/adminSeeds'
+import { categories } from './seeds/categorySeeds'
+import { courses } from './seeds/courseSeeds'
 import { users } from './seeds/usersSeeds'
 export function createRandomUser():any {
     return {
@@ -36,12 +40,86 @@ export function createRandomAdmins(numberOfRecords: number):any {
      return admins
 }
 
-export function runSeeds() {
+export function createRandomCategory():any {
+    return {
+        name: faker.commerce.department(),
+        slug: faker.lorem.slug(),
+        description: faker.lorem.sentences(),
+        photo: faker.image.image()
+    } 
+}
+
+export function createRandomCategories(numberOfRecords: number) :any {
+    const categories: any = []
+    for( let i = 1; i <= numberOfRecords; i ++ ) {
+        categories.push({ id: i, ...createRandomCategory()})
+    }
+     return categories
+}
+
+export function createRandomCourse():any {
+    return {
+        name: faker.commerce.productName(),
+        slug: generateUniqueSlug(),
+        code: faker.datatype.number({ min: 100, max: 299000 }),
+        initialPrice: faker.datatype.number({ min: 99000, max: 299000 }),
+        price: faker.datatype.number({ min: 29000, max: 99000 }),
+        seen: faker.datatype.number({ min: 0, max: 1000 }),
+        photo: faker.image.image(),
+        author: faker.name.fullName(),
+        video_length: '37 цаг, 25 минут',
+        description: faker.lorem.sentences(),
+        purchaseCount: faker.datatype.number({ min: 0, max: 2500 }),
+        lessonCount: faker.datatype.number({ min: 0, max: 120 }),
+        avgRate: faker.datatype.float( { min: 0, max: 5 }),
+        totalRateCount: faker.datatype.number({ min: 0, max: 10 }),
+        categoryId: faker.datatype.number( { min: 1, max: 10 } ),
+        adminId: faker.datatype.number({ min: 1, max: 11 })
+    } 
+}
+
+export function createRandomCourses(numberOfRecords: number) :any {
+    const categories: any = []
+    for( let i = 1; i <= numberOfRecords; i ++ ) {
+        categories.push({ id: i, ...createRandomCourse()})
+    }
+     return categories
+}
+
+function generateUniqueNumber( min:number, max:number ) {
+    const usedNumbers = new Set();
+    let num;
+    do {
+      num = faker.datatype.number({min, max});
+    } while (usedNumbers.has(num));
+    usedNumbers.add(num);
+    return num;
+  }
+
+  function generateUniqueSlug() {
+    const usedSlugs = new Set();
+    let slug;
+    do {
+      slug = faker.lorem.words(2).replace(/\s+/g, '-').toLowerCase();
+    } while (usedSlugs.has(slug));
+    usedSlugs.add(slug);
+    return slug;
+  }
+
+
+
+export async function runSeeds() {
     users.map( user => {
         User.create(user)
     })
     admins.map( admin => {
         Admin.create(admin)
+    })
+    categories.map( category => {
+        Category.create(category)
+    })
+    courses.map( course => {
+        Course.create(course)
     })
 }
 

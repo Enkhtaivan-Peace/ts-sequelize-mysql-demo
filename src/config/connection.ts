@@ -1,9 +1,10 @@
 // @/connection.ts
 import { Sequelize } from 'sequelize-typescript'
 import dotenv from 'dotenv'
-import { Dog } from '../entities/dog/dog.model'
+import { Course } from '../entities/course/course.model'
 import { User } from '../entities/user/user.model'
 import { Admin } from '../entities/admin/admin.model'
+import { Category } from '../entities/category/category.model'
 
 dotenv.config()
 const connection = new Sequelize({
@@ -13,7 +14,7 @@ const connection = new Sequelize({
     password: process.env.DB_PASS,
     database: process.env.DB_NAME,
     logging: false,
-    models: [Dog, User, Admin],
+    models: [ User, Admin, Category ,Course ],
     pool: {
         max: 10,
         min: 0,
