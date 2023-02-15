@@ -1,7 +1,7 @@
-import connection from "../common/config/connection"
-import { Express } from "express"
+import connection from '../common/config/connection'
+import { Express } from 'express'
 import colors from 'colors'
-import { runSeeds } from "./seed"
+// import { runSeeds } from './seed'
 colors.enable()
 
 export const start = async (app:Express, port:number | string): Promise<void> => {
@@ -20,7 +20,7 @@ export const start = async (app:Express, port:number | string): Promise<void> =>
 export function asyncHandler(callback: Function) {
     try {
         callback()
-    } catch( e:any ) {
+    } catch(e:any) {
         throw new Error(e)
     }
 }

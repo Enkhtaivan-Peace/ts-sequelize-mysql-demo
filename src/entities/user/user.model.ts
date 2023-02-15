@@ -1,5 +1,5 @@
-import { Table, Model, Column, DataType, Length, Unique, IsEmail, DeletedAt, Is, IsDate, IsBefore, HasMany } from 'sequelize-typescript'
-import { Course } from '../course/course.model'
+import { Table, Model, Column, DataType, Length, Unique,  DeletedAt, Is } from 'sequelize-typescript'
+
 
 const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/
 @Table({
@@ -10,7 +10,7 @@ const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/
 })
 export class User extends Model {
   
-    @Length({ msg: "Нэрний урт 3-50 урттай байх ёстой", min:3, max:50 })  
+    @Length({ msg: 'Нэрний урт 3-50 урттай байх ёстой', min:3, max:50 })
     @Column({
   	  type: DataType.STRING,
   	  allowNull: false,
@@ -23,7 +23,7 @@ export class User extends Model {
     @Column({
         type: DataType.STRING(255),
         allowNull: false,
-    })  
+    })
   	email!: string
 
     @Column({
@@ -34,6 +34,6 @@ export class User extends Model {
   	password!: string
 
     @DeletedAt
-    deletionDate!: Date 
+        deletionDate!: Date
 
 }

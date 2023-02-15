@@ -1,4 +1,4 @@
-import { Router, Express, Response, Request } from 'express'
+import { Router, Express } from 'express'
 import { addAdmin, getAdmins,getAdminById,editAdminById,deleteAdmin, getAdminSeeds } from './admin.controller'
 const router = Router()
 

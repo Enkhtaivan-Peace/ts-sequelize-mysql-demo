@@ -1,120 +1,119 @@
-import { Table, Model, Column, DataType, BelongsTo, ForeignKey, BelongsToMany, Length, Unique, AllowNull, DeletedAt } from 'sequelize-typescript'
+import { Table, Model, Column, DataType, BelongsTo, ForeignKey,  Length, Unique,  DeletedAt } from 'sequelize-typescript'
 import { Admin } from '../admin/admin.model'
 import { Category } from '../category/category.model'
-import { User } from '../user/user.model'
 
 @Table({
     timestamps: true,
     tableName: 'course',
-	paranoid: true
+    paranoid: true
 })
 export class Course extends Model {
-	@Length({ msg: 'Сургалтын нэрний урт 3-255 урттай байх ёстой', min: 3, max: 255})	
+	@Length({ msg: 'Сургалтын нэрний урт 3-255 урттай байх ёстой', min: 3, max: 255})
 	@Column({
-		type: DataType.STRING(255),
-		allowNull: false,
+	    type: DataType.STRING(255),
+	    allowNull: false,
 	})
-		name!: string
+	    name!: string
 
-	@Unique({ name: 'slug', msg: "Code талбарын утга давхардахгүй байх ёстой" })
+	@Unique({ name: 'slug', msg: 'Code талбарын утга давхардахгүй байх ёстой' })
 	@Column({
-		type: DataType.STRING,
-		allowNull: true,
+	    type: DataType.STRING,
+	    allowNull: true,
 	})
-		code!: string
+	    code!: string
 
-	@Unique({ name: 'slug', msg: "Slug талбарын утга давхардахгүй байх ёстой" })
+	@Unique({ name: 'slug', msg: 'Slug талбарын утга давхардахгүй байх ёстой' })
 	@Column({
-		type: DataType.STRING,
-		allowNull: true,
+	    type: DataType.STRING,
+	    allowNull: true,
 	})
-		slug!: string	
-
-	@Column({
-		type: DataType.INTEGER.UNSIGNED,
-		allowNull: true,
-		defaultValue: 0
-	})
-		initialPrice!: number
+	    slug!: string
 
 	@Column({
-		type: DataType.INTEGER.UNSIGNED,
-		allowNull: false
+	    type: DataType.INTEGER.UNSIGNED,
+	    allowNull: true,
+	    defaultValue: 0
 	})
-		price!: number
+	    initialPrice!: number
 
-	@Column({ 
-		type: DataType.INTEGER.UNSIGNED,
-		allowNull: true,
-		defaultValue: 0
+	@Column({
+	    type: DataType.INTEGER.UNSIGNED,
+	    allowNull: false
+	})
+	    price!: number
+
+	@Column({
+	    type: DataType.INTEGER.UNSIGNED,
+	    allowNull: true,
+	    defaultValue: 0
 	 })
-		seen!: number
+	    seen!: number
 	
 		@Column({
-		type: DataType.STRING(255),
-		allowNull: true,
-		defaultValue: 'no-photo.jpg'
-	})
-		photo!:string
+		    type: DataType.STRING(255),
+		    allowNull: true,
+		    defaultValue: 'no-photo.jpg'
+		})
+		    photo!:string
 	
 	@Column({
-		type: DataType.STRING(255),
-		allowNull: false
+	    type: DataType.STRING(255),
+	    allowNull: false
 	})
-		author!: string
+	    author!: string
 
 	@Column({
-		type: DataType.STRING(45),
-		allowNull: false,
-	})	
-	video_length!:string
+	    type: DataType.STRING(45),
+	    allowNull: false,
+	})
+	    video_length!:string
 
-	@Length({ msg: "Сургалтын тайлбарын урт 2-10000 урттай байх ёстой", min: 2, max: 10000 })
+	@Length({ msg: 'Сургалтын тайлбарын урт 2-10000 урттай байх ёстой', min: 2, max: 10000 })
 	@Column({
-		type: DataType.TEXT,
-		allowNull: false
+	    type: DataType.TEXT,
+	    allowNull: false
 	})
-		description!: string
+	    description!: string
 	
 	@Column({
-		type: DataType.INTEGER.UNSIGNED,
-		allowNull: true,
-		defaultValue: 0
+	    type: DataType.INTEGER.UNSIGNED,
+	    allowNull: true,
+	    defaultValue: 0
 	})
-		purchaseCount!: number
+	    purchaseCount!: number
 
 	@Column({
-			type: DataType.INTEGER.UNSIGNED,
-			allowNull: true,
-			defaultValue: 0
+	    type: DataType.INTEGER.UNSIGNED,
+	    allowNull: true,
+	    defaultValue: 0
 	})
-	lessonCount!: number
+	    lessonCount!: number
 	
 	@Column({
-		type: DataType.INTEGER.UNSIGNED,
-		allowNull: true,
-		defaultValue: 0
-    })
-		avgRate!: number
+	    type: DataType.INTEGER.UNSIGNED,
+	    allowNull: true,
+	    defaultValue: 0
+	})
+	    avgRate!: number
 	
 	@Column({
-		type: DataType.INTEGER.UNSIGNED,
-		allowNull: true,
-		defaultValue: 0
+	    type: DataType.INTEGER.UNSIGNED,
+	    allowNull: true,
+	    defaultValue: 0
 	})
-		totalRateCount!: number
+	    totalRateCount!: number
 	
 	@DeletedAt
-		deletionDate!: Date 	
+	    deletionDate!: Date
 	
-	@ForeignKey(() => Category )
+	@ForeignKey(() => Category)
 	    categoryId!: number
 	
-	@BelongsTo(() => Category )
+	@BelongsTo(() => Category)
   	    category!: Category
 
-	@ForeignKey(() => Admin )
-		adminId!: number
-	@BelongsTo(() => Admin )
-  	   admin!: Admin	
+	@ForeignKey(() => Admin)
+	    adminId!: number
+	@BelongsTo(() => Admin)
+  	   admin!: Admin
 }

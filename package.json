@@ -7,7 +7,11 @@
     "start": "npm run build && node ./build/main.js",
     "build": "rimraf ./build && tsc",
     "dev": "tsnd --respawn src/main.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "prepare": "husky install",
+    "lint": "eslint \"src/**/*\"",
+    "lint:fix": "eslint --fix \"src/**/*\"",
+    "lint-staged": "npm run lint:fix"
   },
   "keywords": [],
   "author": "",
@@ -21,7 +25,10 @@
     "@types/node": "^18.13.0",
     "@types/response-time": "^2.3.5",
     "@types/uuid": "^9.0.0",
+    "@typescript-eslint/eslint-plugin": "^5.52.0",
+    "@typescript-eslint/parser": "^5.52.0",
     "eslint": "^8.34.0",
+    "husky": "^8.0.3",
     "rimraf": "^4.1.2",
     "sequelize-cli": "^6.6.0",
     "ts-node": "^10.9.1",

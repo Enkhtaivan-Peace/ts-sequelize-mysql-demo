@@ -1,4 +1,4 @@
-import { Table, Model, Column, DataType, Length, Unique, IsEmail, DeletedAt, Is, IsDate, IsBefore } from 'sequelize-typescript'
+import { Table, Model, Column, DataType, Length, Unique,  DeletedAt, Is } from 'sequelize-typescript'
 
 const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/
 const Roles = [ 'super-admin', 'editor', 'writer', 'observer' ]
@@ -14,7 +14,7 @@ const Roles = [ 'super-admin', 'editor', 'writer', 'observer' ]
 export class Admin extends Model {
 
   
-    @Length({ msg: "Нэрний урт 3-50 урттай байх ёстой", min:3, max:50 })  
+    @Length({ msg: 'Нэрний урт 3-50 урттай байх ёстой', min:3, max:50 })
     @Column({
   	  type: DataType.STRING,
   	  allowNull: false,
@@ -27,7 +27,7 @@ export class Admin extends Model {
     @Column({
         type: DataType.STRING(255),
         allowNull: false,
-    })  
+    })
   	email!: string
 
     @Column({
@@ -37,12 +37,12 @@ export class Admin extends Model {
   	password!: string
 
     @Column({
-      type: DataType.ENUM({values: Roles}),
-      allowNull: false,
-      defaultValue: 'editor'
+        type: DataType.ENUM({values: Roles}),
+        allowNull: false,
+        defaultValue: 'editor'
     })
-    role!: string
+        role!: string
 
     @DeletedAt
-    deletionDate!: Date 
+        deletionDate!: Date
 }

@@ -32,5 +32,5 @@ courseRoutes(app)
 userRoutes(app)
 adminRoutes(app)
 
-const port = process.env.PORT 
+const port = process.env.PORT
 void start(app, port!)

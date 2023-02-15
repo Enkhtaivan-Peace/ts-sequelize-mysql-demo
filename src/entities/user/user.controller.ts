@@ -35,4 +35,4 @@ export async function deleteUser(req: Request, res: Response): Promise<Response>
 export async function getUserSeeds(req:Request, res: Response):Promise<Response> {
     const userSeeds = createRandomUsers(100)
     return res.status(200).json(userSeeds)
-} 
+}

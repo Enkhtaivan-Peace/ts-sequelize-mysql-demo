@@ -1,4 +1,4 @@
-import { Router, Express, Response, Request } from 'express'
+import { Router, Express } from 'express'
 import { getCourses, getCourseById, addCourse, deleteCourse, editCourseById, getCourseSeeds } from './course.controller'
 const router = Router()
 

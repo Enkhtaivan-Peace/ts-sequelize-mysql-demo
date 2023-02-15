@@ -1,4 +1,4 @@
-import { Faker, faker } from '@faker-js/faker'
+import { faker } from '@faker-js/faker'
 import { Admin } from '../entities/admin/admin.model'
 import { Category } from '../entities/category/category.model'
 import { Course } from '../entities/course/course.model'
@@ -17,10 +17,10 @@ export function createRandomUser():any {
 
 export function createRandomUsers(numberOfRecords: number):any {
     const users:any = []
-    for( let i = 1; i <= numberOfRecords; i ++ ) {
+    for(let i = 1; i <= numberOfRecords; i ++) {
         users.push({ id: i,...createRandomUser()})
-     }
-     return users
+    }
+    return users
 }
 
 export function createRandomAdmin():any {
@@ -34,10 +34,10 @@ export function createRandomAdmin():any {
 
 export function createRandomAdmins(numberOfRecords: number):any {
     const admins:any = [{ id: 1, name: 'Super Admin', email:'admin@gmail.com', password: 'admin', role: 'super-admin' }]
-    for( let i = 1; i <= numberOfRecords; i ++ ) {
+    for(let i = 1; i <= numberOfRecords; i ++) {
         admins.push({ id: i + 1,...createRandomAdmin()})
     }
-     return admins
+    return admins
 }
 
 export function createRandomCategory():any {
@@ -46,15 +46,15 @@ export function createRandomCategory():any {
         slug: faker.lorem.slug(),
         description: faker.lorem.sentences(),
         photo: faker.image.image()
-    } 
+    }
 }
 
 export function createRandomCategories(numberOfRecords: number) :any {
     const categories: any = []
-    for( let i = 1; i <= numberOfRecords; i ++ ) {
+    for(let i = 1; i <= numberOfRecords; i ++) {
         categories.push({ id: i, ...createRandomCategory()})
     }
-     return categories
+    return categories
 }
 
 export function createRandomCourse():any {
@@ -71,55 +71,40 @@ export function createRandomCourse():any {
         description: faker.lorem.sentences(),
         purchaseCount: faker.datatype.number({ min: 0, max: 2500 }),
         lessonCount: faker.datatype.number({ min: 0, max: 120 }),
-        avgRate: faker.datatype.float( { min: 0, max: 5 }),
+        avgRate: faker.datatype.float({ min: 0, max: 5 }),
         totalRateCount: faker.datatype.number({ min: 0, max: 10 }),
-        categoryId: faker.datatype.number( { min: 1, max: 10 } ),
+        categoryId: faker.datatype.number({ min: 1, max: 10 }),
         adminId: faker.datatype.number({ min: 1, max: 11 })
-    } 
+    }
 }
 
 export function createRandomCourses(numberOfRecords: number) :any {
     const categories: any = []
-    for( let i = 1; i <= numberOfRecords; i ++ ) {
+    for(let i = 1; i <= numberOfRecords; i ++) {
         categories.push({ id: i, ...createRandomCourse()})
     }
-     return categories
+    return categories
 }
 
-function generateUniqueNumber( min:number, max:number ) {
-    const usedNumbers = new Set();
-    let num;
+function generateUniqueSlug() {
+    const usedSlugs = new Set()
+    let slug
     do {
-      num = faker.datatype.number({min, max});
-    } while (usedNumbers.has(num));
-    usedNumbers.add(num);
-    return num;
-  }
-
-  function generateUniqueSlug() {
-    const usedSlugs = new Set();
-    let slug;
-    do {
-      slug = faker.lorem.words(2).replace(/\s+/g, '-').toLowerCase();
-    } while (usedSlugs.has(slug));
-    usedSlugs.add(slug);
-    return slug;
-  }
+        slug = faker.lorem.words(2).replace(/\s+/g, '-').toLowerCase()
+    } while (usedSlugs.has(slug))
+    usedSlugs.add(slug)
+    return slug
+}
 
 
 
 export async function runSeeds() {
-    users.map( user => {
-        User.create(user)
+    users.map(user => {
+        console.log('aaaa')
+        return User.create(user)
     })
-    admins.map( admin => {
-        Admin.create(admin)
-    })
-    categories.map( category => {
-        Category.create(category)
-    })
-    courses.map( course => {
-        Course.create(course)
-    })
+    admins.map(admin => Admin.create(admin))
+    categories.map(category =>  Category.create(category))
+    courses.map(course => Course.create(course))
 }
 

@@ -1,4 +1,4 @@
-import { Router, Express, Response, Request } from 'express'
+import { Router, Express } from 'express'
 import { addUser, getUsers,getUserById,editUserById,deleteUser, getUserSeeds } from './user.controller'
 const router = Router()
 

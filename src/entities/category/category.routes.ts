@@ -1,4 +1,4 @@
-import { Router, Express, Response, Request } from 'express'
+import { Router, Express  } from 'express'
 import { getCategories, getCategoryById, addCategory, deleteCategory, editCategoryById, getCategorySeeds } from './category.controller'
 const router = Router()
 

@@ -35,4 +35,4 @@ export async function deleteAdmin(req: Request, res: Response): Promise<Response
 export async function getAdminSeeds(req:Request, res: Response):Promise<Response> {
     const userSeeds = createRandomAdmins(10)
     return res.status(200).json(userSeeds)
-} 
+}

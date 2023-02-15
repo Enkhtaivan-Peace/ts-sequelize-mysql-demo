@@ -1,8 +1,8 @@
-import { NextFunction ,Express,Response } from "express";
+import { NextFunction ,Express,Response } from 'express'
 
-function responseHandler( req:any, res:  Response, next:NextFunction ) {
-   res.header("Access-Control-Allow-Origin", "*");
-   next()
+function responseHandler(req:any, res:  Response, next:NextFunction) {
+    res.header('Access-Control-Allow-Origin', '*')
+    next()
 }
 
 
