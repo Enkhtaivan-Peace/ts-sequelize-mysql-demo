@@ -10,5 +10,5 @@ router.route('/:id').delete(deleteCourse)
 
 export function courseRoutes(app: Express){
     app.get('/api/v1/courses/seeds', getCourseSeeds)
-    app.use('/api/v1/dogs', router)
+    app.use('/api/v1/courses', router)
 }

@@ -1,4 +1,5 @@
-import { Table, Model, Column, DataType, BelongsTo, ForeignKey,  Length, Unique,  DeletedAt } from 'sequelize-typescript'
+import { Table, Model, Column, DataType, BelongsTo, ForeignKey,  Length, Unique,  DeletedAt, BeforeValidate } from 'sequelize-typescript'
+import { slugger } from '../../utils/string'
 import { Admin } from '../admin/admin.model'
 import { Category } from '../category/category.model'
 
@@ -116,4 +117,9 @@ export class Course extends Model {
 	    adminId!: number
 	@BelongsTo(() => Admin)
   	   admin!: Admin
+
+	@BeforeValidate
+	static generateSlug(instance: Course){
+	    instance.slug = slugger(instance.name)
+	}
 }

@@ -1,4 +1,5 @@
-import { Table, Model, Column, DataType, Length, Unique,  DeletedAt, Is } from 'sequelize-typescript'
+import { Table, Model, Column, DataType, Length, Unique,  DeletedAt, Is, BeforeCreate } from 'sequelize-typescript'
+import * as bcrypt from 'bcrypt'
 
 
 const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/
@@ -27,7 +28,7 @@ export class User extends Model {
   	email!: string
 
     @Column({
-        type: DataType.BOOLEAN,
+        type: DataType.STRING,
         allowNull: true,
         defaultValue: null,
     })
@@ -35,5 +36,10 @@ export class User extends Model {
 
     @DeletedAt
         deletionDate!: Date
-
+    @BeforeCreate
+    static async hashPassword(instance: User) {
+        const saltRounds = 10
+        const hashedPassword = await bcrypt.hash(instance.password, saltRounds)
+        instance.password = hashedPassword
+    }
 }

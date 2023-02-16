@@ -1,35 +1,68 @@
 import { Request, Response } from 'express'
+import { prepareRequest } from '../../common/request/request.utils'
+import { deleteModel, getModel, getModels, saveModel, updateModel } from '../../utils/crud'
 import { createRandomCourses } from '../../utils/seed'
+import { slugger } from '../../utils/string'
 import { Course } from './course.model'
 
 export async function getCourses(req: Request, res: Response): Promise<Response>  {
-    const allDogs: Course[] = await Course.findAll()
-    return res.status(200).json(allDogs)
+    const queryOBJ = { ...req.query }
+    const {query, paginate } = await prepareRequest(queryOBJ, Course)
+    const { data, success, statusCode } = await getModels(Course, query)
+    const message = success ? 'Курс хичээлийн жагсаалт': 'Курс хичээлийн жагсаалтыг авахад алдаа гарлаа!'
+    const responseData = {
+        success,
+        message,
+        data,
+        paginate
+    }
+    return res.status(statusCode).json(responseData)
 }
 
 export async function getCourseById(req: Request, res: Response): Promise<Response> {
     const { id } = req.params
-    const dog: Course | null = await Course.findByPk(id)
-    return res.status(200).json(dog)
+    const where = { where: { id } }
+    const {  data, success, statusCode } = await getModel(Course, where)
+    const message = success ? 'Курс хичээлийн дэлгэрэнгүй': 'Курс хичээлийн дэлгэрэнгүйг авахад алдаа гарлаа!'
+    const responseData = { success, message, data }
+    return res.status(statusCode).json(responseData)
 }
 
 export async function addCourse(req: Request, res: Response): Promise<Response>  {
-    const dog: Course = await Course.create({ ...req.body })
-    return res.status(201).json(dog)
+    const newCourse = req.body
+    const {data, success, statusCode } = await saveModel(Course, newCourse)
+    const message = success ? 'Курс хичээл амжилттай нэмлээ!': 'Курс хичээл нэмэх үйлдэл амжилтгүй!'
+    const responseData = {
+        data,
+        message,
+        success,
+        statusCode,
+    }
+    return res.status(statusCode).json(responseData)
 }
 
 export async function editCourseById(req: Request, res: Response): Promise<Response>  {
     const { id } = req.params
-    await Course.update({ ...req.body }, { where: { id } })
-    const updatedDog: Course | null = await Course.findByPk(id)
-    return res.status(200).json(updatedDog)
+    const where = { where: { id }}
+    const slug = slugger(req.body.name)
+    const editedCourse = {...req.body, slug }
+    const { success, statusCode } = await updateModel(Course, where, editedCourse)
+    const message = success ? 'Курс хичээл засагдлаа!': 'Курс хичээлийг засахад алдаа гарлаа!'
+    const responseData = { success, message}
+    return res.status(statusCode).json(responseData)
 }
 
 export async function deleteCourse(req: Request, res: Response): Promise<Response> {
     const { id } = req.params
-    const deletedDog: Course | null = await Course.findByPk(id)
-    await Course.destroy({ where: { id } })
-    return res.status(200).json(deletedDog)
+    const where = { where: { id } }
+    const { success, statusCode } = await deleteModel(Course, where)
+    const message = success ? 'Курс хичээл устгагдлаа!': 'Курс хичээлийг устгахад алдаа гарлаа!'
+    const responseData = {
+        success,
+        statusCode,
+        message
+    }
+    return res.status(200).json(responseData)
 }
 
 export async function getCourseSeeds(req:Request, res: Response):Promise<Response> {

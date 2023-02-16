@@ -8,71 +8,71 @@ export const admins = [
     },
     {
         'id': 2,
-        'name': 'Roy Lemke',
-        'email': 'Rhett.Brakus@hotmail.com',
+        'name': 'Velma Ferry',
+        'email': 'Myron.Hermiston@yahoo.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 3,
-        'name': 'Judy Koss',
-        'email': 'Bryon.Shanahan50@yahoo.com',
+        'name': 'Tyler Witting',
+        'email': 'Cade.Maggio@hotmail.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 4,
-        'name': 'Marsha Yundt',
-        'email': 'Josh_Weimann@gmail.com',
+        'name': 'Ms. Alexander Hilll',
+        'email': 'Flavie.Stamm33@hotmail.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 5,
-        'name': 'Cheryl Johnson',
-        'email': 'Kendra.Hand97@gmail.com',
+        'name': 'Otis McKenzie',
+        'email': 'Kyla74@yahoo.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 6,
-        'name': 'Wade Crooks',
-        'email': 'Roosevelt.Jaskolski@gmail.com',
+        'name': 'Herbert Casper',
+        'email': 'Darrel.Stroman15@yahoo.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 7,
-        'name': 'Everett Konopelski',
-        'email': 'Jenifer.Pagac@yahoo.com',
+        'name': 'Jack Becker',
+        'email': 'Gavin.McCullough89@hotmail.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 8,
-        'name': 'Rafael Lindgren',
-        'email': 'Makenzie6@hotmail.com',
+        'name': 'Mr. Daisy Jenkins',
+        'email': 'Grant_Kihn@yahoo.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 9,
-        'name': 'Lila Flatley',
-        'email': 'Taylor_Jones@hotmail.com',
+        'name': 'Dr. Peggy Brown',
+        'email': 'Arlo46@yahoo.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 10,
-        'name': 'Flora Kilback',
-        'email': 'Miracle_Langworth@yahoo.com',
+        'name': 'April Ondricka',
+        'email': 'Miles_Waelchi42@gmail.com',
         'password': '1234',
         'role': 'editor'
     },
     {
         'id': 11,
-        'name': 'Marianne Schuppe',
-        'email': 'Ceasar75@gmail.com',
+        'name': 'Tami Baumbach',
+        'email': 'Isaiah_Volkman14@yahoo.com',
         'password': '1234',
         'role': 'editor'
     }

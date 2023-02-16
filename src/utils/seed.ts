@@ -1,12 +1,15 @@
 import { faker } from '@faker-js/faker'
-import { Admin } from '../entities/admin/admin.model'
-import { Category } from '../entities/category/category.model'
-import { Course } from '../entities/course/course.model'
-import { User } from '../entities/user/user.model'
-import { admins } from './seeds/adminSeeds'
-import { categories } from './seeds/categorySeeds'
-import { courses } from './seeds/courseSeeds'
-import { users } from './seeds/usersSeeds'
+// import { Admin } from '../entities/admin/admin.model'
+// import { Category } from '../entities/category/category.model'
+// import { Course } from '../entities/course/course.model'
+// import { User } from '../entities/user/user.model'
+// import { admins } from './seeds/adminSeeds'
+// import { categories } from './seeds/categorySeeds'
+// import { courses } from './seeds/courseSeeds'
+// import { users } from './seeds/usersSeeds'
+
+//to avoid eslint no-unused-vars
+
 export function createRandomUser():any {
     return {
         name: faker.name.fullName(),
@@ -74,7 +77,7 @@ export function createRandomCourse():any {
         avgRate: faker.datatype.float({ min: 0, max: 5 }),
         totalRateCount: faker.datatype.number({ min: 0, max: 10 }),
         categoryId: faker.datatype.number({ min: 1, max: 10 }),
-        adminId: faker.datatype.number({ min: 1, max: 11 })
+        adminId: faker.datatype.number({ min: 1, max: 10 })
     }
 }
 
@@ -99,12 +102,9 @@ function generateUniqueSlug() {
 
 
 export async function runSeeds() {
-    users.map(user => {
-        console.log('aaaa')
-        return User.create(user)
-    })
-    admins.map(admin => Admin.create(admin))
-    categories.map(category =>  Category.create(category))
-    courses.map(course => Course.create(course))
+    // admins.map(admin => Admin.create(admin))
+    // users.map(user => User.create(user))
+    // categories.map(category =>  Category.create(category))
+    // courses.map(course => Course.create(course))
 }
 
