@@ -16,8 +16,13 @@ export class Admin extends Model {
 
     @Length({ msg: 'Нэрний урт 3-50 урттай байх ёстой', min:3, max:50 })
     @Column({
-  	  type: DataType.STRING,
-  	  allowNull: false,
+  	    type: DataType.STRING,
+  	    allowNull: false,
+        validate: {
+            notNull: {
+                msg: 'нэрийг заавал оруулна уу'
+            }
+        }
     })
   	name!: string
 
@@ -27,12 +32,22 @@ export class Admin extends Model {
     @Column({
         type: DataType.STRING(255),
         allowNull: false,
+        validate: {
+            notNull: {
+                msg: 'имейлийг заавал оруулна уу'
+            }
+        }
     })
   	email!: string
 
     @Column({
         type: DataType.STRING(255),
         allowNull: false,
+        validate: {
+            notNull: {
+                msg: 'нууц үгийг заавал оруулна уу'
+            }
+        }
     })
   	password!: string
 

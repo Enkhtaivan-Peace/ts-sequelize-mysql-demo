@@ -7,17 +7,15 @@ function authenticate(req: Request, res: Response, next: NextFunction): void {
     if(!authHeader || !authHeader.startsWith('Bearer ')) {
         res.status(401).json({
             statusCode: 401,
-            message: 'Системд нэвтэрсний дараа энэхүү өгөгдлийг үзэх боломжтой!'
+            message: 'Системд нэвтэрнэ үү!'
         })
         return
     }
-    
-    token =  req.cookies ? req.cookies['jwt'] : authHeader.split(' ')[1]
-    
+    token =  authHeader.split(' ')[1]
     JWT.verifyToken(token!).then((decoded: Record<string, unknown>) => {
         req.body.authData = decoded
         next()
-    }).catch(() => res.status(401).send('Токен таарсангүй!'))
+    }).catch(() => res.status(401).send('Зөв токен дамжуулна уу!'))
 }
 
 export default authenticate

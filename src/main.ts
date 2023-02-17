@@ -22,7 +22,7 @@ globalCors(app)
 request(app)
 response(app)
 cookie(app)
-error(app)
+
 //securities
 securities(app)
 
@@ -31,6 +31,8 @@ categoryRoutes(app)
 courseRoutes(app)
 userRoutes(app)
 adminRoutes(app)
-
+//errors
+// routes - ийн дараа error middleware - ийг тавьж өгөх хэрэгтэй
+error(app)
 const port = process.env.PORT
 void start(app, port!)

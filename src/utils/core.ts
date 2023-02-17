@@ -16,11 +16,3 @@ export const start = async (app:Express, port:number | string): Promise<void> =>
         process.exit(1)
     }
 }
-
-export function asyncHandler(callback: Function) {
-    try {
-        callback()
-    } catch(e:any) {
-        throw new Error(e)
-    }
-}

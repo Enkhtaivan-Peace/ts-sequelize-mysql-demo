@@ -1,48 +1,94 @@
-import { Request, Response } from 'express'
+import { NextFunction, Request, Response } from 'express'
+import asyncHandler from 'express-async-handler'
 import { comparePassword } from '../../common/auth/bcrypt'
 import JwtUtils from '../../common/auth/jwt'
-import { cookieOption } from '../../common/cookie/cookie.utils'
-import { getModel } from '../../utils/crud'
+import { cookieOption, endCookieLife } from '../../common/cookie/cookie.utils'
+import { prepareRequest } from '../../common/request/request.utils'
+import { deleteModel, getModel, getModels, restoreModel, saveModel, updateModel } from '../../utils/crud'
 import { createRandomAdmins } from '../../utils/seed'
 import { Admin } from './admin.model'
 
-export async function getAdmins(req: Request, res: Response): Promise<Response>  {
-    const adminList: Admin[] = await Admin.findAll()
-    return res.status(200).json(adminList)
-}
+export const getAdmins = asyncHandler(async (req: Request, res: Response): Promise<any> => {
+    const queryObj = { ...req.query }
+    const { query, paginate } = await prepareRequest(queryObj, Admin)
+    const where = { ...query,attributes: { exclude: ['password'] } }
+    const { data, success, statusCode } = await getModels(Admin, where)
+    const responseData = { success, statusCode, data, paginate }
+    return res.status(200).json(responseData)
+})
 
-export async function getAdminById(req: Request, res: Response): Promise<Response> {
+
+export const getAdminById = asyncHandler(async (req: Request, res: Response): Promise<any> => {
     const { id } = req.params
-    const admin: Admin | null = await Admin.findByPk(id)
-    return res.status(200).json(admin)
-}
+    const where = { where: { id },  attributes: { exclude: ['password']}}
+    const { data, success, statusCode, message } = await getModel(Admin, where)
+    // const ddd = await getModel(Admin, where)
+    const responseData = { success, statusCode, message: success ? 'дэлгэрэнгүй': message, data }
+    // console.log('responseData',responseData)
+    return res.status(statusCode).json(responseData)
+})
 
-export async function addAdmin(req: Request, res: Response): Promise<Response>  {
+
+// export async function addAdmin(req: Request, res: Response, next:NextFunction): Promise<any>  {
+//     try {
+//         const { body } = req
+//         if( !body.name || !body.email || !body.password ) {
+//             return res.status(400).json({ success:false,
+//                  statusCode: 400,
+//                  message: 'Өгөгдөлөө бүрэн оруулна уу'
+//             })
+//         }
+//         const { success, statusCode, data } = await saveModel(Admin, {...body} )
+//         const responseData = { success, statusCode , message: 'Амжилттай нэмлээ!' }
+//         return res.status(201).json(responseData)
+//     } catch ( error ) {
+//         const { message, value, statusCode } = calcError(error)
+//         const responseData = { success: false, message,  value}
+//         return res.status(statusCode).json( responseData )
+//     }
+// }
+
+export const addAdmin = asyncHandler(async (req: Request, res: Response): Promise<any> =>  {
     const { body } = req
-    const newAdmin: Admin = await Admin.create({ ...body })
-    return res.status(201).json(newAdmin)
-}
+    const { success, statusCode } = await saveModel(Admin, {...body})
+    const responseData = { success, statusCode , message: 'Амжилттай нэмлээ!' }
+    return res.status(201).json(responseData)
+})
 
-export async function editAdminById(req: Request, res: Response): Promise<Response>  {
+export const editAdminById = asyncHandler(async (req: Request, res: Response): Promise<any> => {
     const { id } = req.params
-    await Admin.update({ ...req.body }, { where: { id } })
-    const updatedAdmin: Admin | null = await Admin.findByPk(id)
-    return res.status(200).json(updatedAdmin)
-}
+    const where = { where: { id }, attributes: { exclude: ['password'] } }
+    const { success, statusCode } = await updateModel(Admin, where, req.body)
+    const { data } = await getModel(Admin, where)
+    const responseData = {
+        success, statusCode, message: 'Амжилттай заслаа!', data
+    }
+    return res.status(200).json(responseData)
+})
 
-export async function deleteAdmin(req: Request, res: Response): Promise<Response> {
+export const deleteAdmin = asyncHandler(async (req: Request, res: Response): Promise<any> => {
     const { id } = req.params
-    const deletedAdmin: Admin | null = await Admin.findByPk(id)
-    await Admin.destroy({ where: { id } })
-    return res.status(200).json(deletedAdmin)
-}
+    const where = { where: { id } }
+    const { success, statusCode, message } = await deleteModel(Admin, where)
+    const responseData = {
+        success, statusCode, message
+    }
+    return res.status(statusCode).json(responseData)
+})
 
-export async function getAdminSeeds(req:Request, res: Response):Promise<Response> {
-    const userSeeds = createRandomAdmins(10)
-    return res.status(200).json(userSeeds)
-}
+export const restoreDeletedAdmin = asyncHandler(async (req: Request, res: Response): Promise<any> => {
+    const { id } = req.params
+    const where = { where: { id } }
+    const { success, statusCode, message,restoredModel } = await restoreModel(Admin, where)
+    const responseData = {
+        success, statusCode, message,restoredModel
+    }
+    return res.status(statusCode).json(responseData)
+})
 
-export async function adminLogin(req:Request, res: Response):Promise<Response> {
+
+
+export const adminLogin = asyncHandler(async (req:Request, res: Response):Promise<any> => {
     const { email, password } = req.body
     if (!email || !password) throw new Error('Имэйл эсвэл нууц үг илгээгээгүй байна')
     const where = { where: { email: email } }
@@ -59,4 +105,21 @@ export async function adminLogin(req:Request, res: Response):Promise<Response> {
         token
     }
     return res.status(200).cookie('login-token', token, cookieOption).json(responseData)
+})
+
+export const logout =  async (req:Request, res: Response, next: NextFunction):Promise<any> => {
+    try {
+        const cookieOption = await endCookieLife()
+        return res.status(200).cookie('login-token', null, cookieOption).json({
+            success: true,
+            message: 'Системээс гарлаа!'
+        })
+    } catch(e) {
+        console.log(e)
+    }
+}
+
+export async function getAdminSeeds(req:Request, res: Response):Promise<Response> {
+    const userSeeds = createRandomAdmins(10)
+    return res.status(200).json(userSeeds)
 }

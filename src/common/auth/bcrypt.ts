@@ -8,7 +8,6 @@ export async function hashPassword(password:string):Promise<string> {
 }
 
 export async function comparePassword(clientPassword:string, serverPassword:string): Promise<Boolean> {
-    console.log(clientPassword, serverPassword)
     const isValid = await bcrypt.compare(clientPassword , serverPassword)
     return isValid
 }

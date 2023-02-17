@@ -7,40 +7,62 @@ export async function saveModel(model:any, newData:any) {
   
 export async function updateModel(model:any, where:any, newData:any) {
     const updatedModel = await model.update({ ...newData }, { ...where })
-    const { success, existMessage } = await isExist(updatedModel)
+    const { success, message } = await isExist(updatedModel)
     const statusCode = success ? 200 : 500
-    if (!success) return { success, message: existMessage, statusCode }
+    if (!success) return { success, message, statusCode }
     return { success, statusCode }
 }
   
 export async function deleteModel(model:any, where:any) {
     const foundModel = await model.findOne({ ...where })
-    const { success, existMessage } = await isExist(foundModel)
-    const statusCode = success ? 200 : 500
-    if (!success) return { success, message: existMessage ,statusCode}
+    const { success, message } = await isExist(foundModel)
+    const statusCode = await calcStatusCode(foundModel, success)
+    if (!success) return { success, message, statusCode }
     await foundModel.destroy()
     return { success, statusCode }
 }
+
+export async function  restoreModel(model:any, where:any) {
+    const restoredModel = await model.restore({ ...where })
+    const {success, message  } = await isExist(restoredModel)
+    const statusCode = await calcStatusCode(restoredModel, success)
+    if (!success) return { success, message, statusCode }
+    return { success, statusCode, message: 'устгагдсан өгөгдөл сэргээгдлээ!',restoredModel }
+}
   
-export async function getModel(model:any, where:any, excludeList = []) {
+export async function getModel(model:any, where:any, excludeList = []):Promise<any> {
     const foundModel = await model.findOne({ ...where })
-    const { success, existMessage } = await isExist(foundModel)
-    const statusCode = success ? 200 : 500
-    if (!success) return { success, message: existMessage ,statusCode}
-    const data =  foundModel.dataValues
-    return { data, success, statusCode }
+    const { success, message } = await isExist(foundModel)
+    const statusCode = await calcStatusCode(foundModel, success)
+    const data = foundModel ? foundModel.dataValues : null
+    return { success, statusCode, message, data}
 }
   
 export async function getModels(model:any, where = {}) {
     const foundModels = await model.findAll(where)
-    const { success, existMessage } = await isExist(foundModels)
-    const statusCode = success ? 200 : 500
-    if (!success) return { success, message: existMessage,statusCode }
-    return { data: foundModels, success, statusCode }
+    const { success, message } = await isExist(foundModels)
+    const statusCode = await calcStatusCode(foundModels, success)
+    if (!success) return { success, message, statusCode }
+    return { success, statusCode, message, data: foundModels,}
 }
   
-export async function isExist(found:any, message = 'Ийм модел оршин байгаа') {
-    if (!found || found.length === 0 || found[0] === 0)
-        return { existMessage: 'ийм өгөгдөл олдсонгүй', success: false }
+type existT = {
+    message:string;
+    success: boolean;
+}
+export async function isExist(foundModel:any, message = 'Ийм модел оршин байгаа'):Promise<existT> {
+    if (!foundModel || foundModel.length === 0 || foundModel[0] === 0){
+        return { message: 'ийм өгөгдөл олдсонгүй', success: false }
+    }
     return { success: true, message }
+}
+
+
+export async function calcStatusCode(foundModel:any ,success:boolean): Promise<number> {
+    if(!foundModel)
+        return 404
+    else if (!success)
+        return 500
+    else
+        return 200
 }

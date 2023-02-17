@@ -5,7 +5,7 @@ import path from 'path'
 const accessLogStream = fs.createWriteStream(path.join(__dirname, 'access.log'), { flags: 'a' })
 
 export  function showLogger(req: any, res: any, next: NextFunction) {
-    console.log(`${req.method} ${req.protocol}:${req.host}${req.originalUrl} `.green)
+    console.log(`${req.method} ${req.protocol}:${req.hostname}${req.originalUrl} `.green)
     next()
 }
 

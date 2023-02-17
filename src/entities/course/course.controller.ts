@@ -8,11 +8,11 @@ import { Course } from './course.model'
 export async function getCourses(req: Request, res: Response): Promise<Response>  {
     const queryOBJ = { ...req.query }
     const {query, paginate } = await prepareRequest(queryOBJ, Course)
-    const { data, success, statusCode } = await getModels(Course, query)
-    const message = success ? 'Курс хичээлийн жагсаалт': 'Курс хичээлийн жагсаалтыг авахад алдаа гарлаа!'
+    const { data, success, statusCode ,message } = await getModels(Course, query)
     const responseData = {
         success,
         message,
+        statusCode,
         data,
         paginate
     }
