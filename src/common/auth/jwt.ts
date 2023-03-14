@@ -6,8 +6,8 @@ class JwtUtils {
 
     static createToken(payload: Record<string, unknown>): string {
         try{
-        const token = jwt.sign(payload, this.SECRET_KEY, {  expiresIn: 60 })
-        return token
+            const token = jwt.sign(payload, this.SECRET_KEY, {  expiresIn: 60 })
+            return token
         }catch(e:any) {
             throw new Error(e)
         }

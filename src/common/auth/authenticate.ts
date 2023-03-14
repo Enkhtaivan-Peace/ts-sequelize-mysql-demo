@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express'
-import { cookieGlobals, endCookieLife, endCookieResponse } from '../cookie/cookie.utils'
+import {  endCookieResponse } from '../cookie/cookie.utils'
 import JWT from './jwt'
 
 function authenticate(req: Request, res: Response, next: NextFunction): void {
