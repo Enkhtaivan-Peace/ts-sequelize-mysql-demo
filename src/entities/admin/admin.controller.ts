@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from 'express'
 import asyncHandler from 'express-async-handler'
 import { comparePassword } from '../../common/auth/bcrypt'
 import JwtUtils from '../../common/auth/jwt'
-import { cookieOption, endCookieLife } from '../../common/cookie/cookie.utils'
+import { cookieGlobals, cookieOption, endCookieLife, endCookieResponse } from '../../common/cookie/cookie.utils'
 import { prepareRequest } from '../../common/request/request.utils'
 import { deleteModel, getModel, getModels, restoreModel, saveModel, updateModel } from '../../utils/crud'
 import { createRandomAdmins } from '../../utils/seed'
@@ -108,15 +108,7 @@ export const adminLogin = asyncHandler(async (req:Request, res: Response):Promis
 })
 
 export const logout =  async (req:Request, res: Response, next: NextFunction):Promise<any> => {
-    try {
-        const cookieOption = await endCookieLife()
-        return res.status(200).cookie('login-token', null, cookieOption).json({
-            success: true,
-            message: 'Системээс гарлаа!'
-        })
-    } catch(e) {
-        console.log(e)
-    }
+    await endCookieResponse(res, 200, 'Системээс гарлаа!')
 }
 
 export async function getAdminSeeds(req:Request, res: Response):Promise<Response> {

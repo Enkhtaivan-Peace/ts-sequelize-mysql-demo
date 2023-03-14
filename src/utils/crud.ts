@@ -19,7 +19,7 @@ export async function deleteModel(model:any, where:any) {
     const statusCode = await calcStatusCode(foundModel, success)
     if (!success) return { success, message, statusCode }
     await foundModel.destroy()
-    return { success, statusCode }
+    return { success, statusCode, message: 'устгагдлаа!' }
 }
 
 export async function  restoreModel(model:any, where:any) {

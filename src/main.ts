@@ -7,14 +7,18 @@ import logger  from './common/logger/morgan'
 import request from './common/request/request'
 import response from './common/response/response'
 import securities from './common/security/security'
+import { cache } from './common/cache/redis'
 import { adminRoutes } from './entities/admin/admin.routes'
 import { categoryRoutes } from './entities/category/category.routes'
 import { courseRoutes } from './entities/course/course.routes'
 import { userRoutes } from './entities/user/user.routes'
 import { start } from './utils/core'
 
+
 const app = express()
 
+//cache
+cache()
 //common middlewares
 file(app, express)
 logger(app)
@@ -31,6 +35,7 @@ categoryRoutes(app)
 courseRoutes(app)
 userRoutes(app)
 adminRoutes(app)
+
 //errors
 // routes - ийн дараа error middleware - ийг тавьж өгөх хэрэгтэй
 error(app)

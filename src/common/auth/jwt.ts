@@ -5,8 +5,12 @@ class JwtUtils {
     static readonly SECRET_KEY = process.env.ACCESS_TOKEN_SECRET!
 
     static createToken(payload: Record<string, unknown>): string {
-        const token = jwt.sign(payload, this.SECRET_KEY, { expiresIn: '1h' })
+        try{
+        const token = jwt.sign(payload, this.SECRET_KEY, {  expiresIn: 60 })
         return token
+        }catch(e:any) {
+            throw new Error(e)
+        }
     }
 
     static verifyToken(token: string) : Promise<Record<string, unknown>> {

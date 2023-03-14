@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express'
+import { cookieGlobals, endCookieLife, endCookieResponse } from '../cookie/cookie.utils'
 import JWT from './jwt'
 
 function authenticate(req: Request, res: Response, next: NextFunction): void {
@@ -15,7 +16,9 @@ function authenticate(req: Request, res: Response, next: NextFunction): void {
     JWT.verifyToken(token!).then((decoded: Record<string, unknown>) => {
         req.body.authData = decoded
         next()
-    }).catch(() => res.status(401).send('Зөв токен дамжуулна уу!'))
+    }).catch(async () => {
+        await endCookieResponse(res, 401,'Токений хугацаа дууссан эсвэл буруу токен дамжуулсан байна!')
+    })
 }
 
 export default authenticate
