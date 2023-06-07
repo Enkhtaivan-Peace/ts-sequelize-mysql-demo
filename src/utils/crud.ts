@@ -30,7 +30,7 @@ export async function  restoreModel(model:any, where:any) {
     return { success, statusCode, message: 'устгагдсан өгөгдөл сэргээгдлээ!',restoredModel }
 }
   
-export async function getModel(model:any, where:any, excludeList = []):Promise<any> {
+export async function getModel(model:any, where:any, excludeList = {}):Promise<any> {
     const foundModel = await model.findOne({ ...where })
     const { success, message } = await isExist(foundModel)
     const statusCode = await calcStatusCode(foundModel, success)

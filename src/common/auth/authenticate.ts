@@ -1,9 +1,10 @@
 import { Request, Response, NextFunction } from 'express'
-import {  endCookieResponse } from '../cookie/cookie.utils'
+import {  endAdminCookieResponse } from '../cookie/cookie.utils'
 import JWT from './jwt'
 
 function authenticate(req: Request, res: Response, next: NextFunction): void {
     const authHeader = req.headers.authorization
+    console.log('authHeader', authHeader)
     let token : null | string = null
     if(!authHeader || !authHeader.startsWith('Bearer ')) {
         res.status(401).json({
@@ -17,7 +18,7 @@ function authenticate(req: Request, res: Response, next: NextFunction): void {
         req.body.authData = decoded
         next()
     }).catch(async () => {
-        await endCookieResponse(res, 401,'Токений хугацаа дууссан эсвэл буруу токен дамжуулсан байна!')
+        await endAdminCookieResponse(res, 401,'Токений хугацаа дууссан эсвэл буруу токен дамжуулсан байна!')
     })
 }
 

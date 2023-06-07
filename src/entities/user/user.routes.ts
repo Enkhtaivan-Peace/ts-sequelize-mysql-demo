@@ -1,7 +1,9 @@
 import { Router, Express } from 'express'
-import { addUser, getUsers,getUserById,editUserById,deleteUser, getUserSeeds } from './user.controller'
+import { addUser, getUsers,getUserById,editUserById,deleteUser, getUserSeeds, loginUser, logoutUser } from './user.controller'
 const router = Router()
 
+router.route('/login').post(loginUser)
+router.route('/logout').get(logoutUser)
 router.route('/').post(addUser)
 router.route('/').get(getUsers)
 router.route('/:id').get(getUserById)

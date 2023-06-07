@@ -14,14 +14,23 @@ export async function endCookieLife() {
 }
 
 export const cookieGlobals = {
-    loginToken : 'login-token'
+    adminLoginToken : 'admin-login-token',
+    userLoginToken: 'user-login-token'
 }
 
-export async function endCookieResponse(res: Response,statusCode:number, message: string) {
+export async function endAdminCookieResponse(res: Response,statusCode:number, message: string) {
     const cookieOption = await endCookieLife()
-    return res.status(statusCode).cookie(cookieGlobals.loginToken, null, cookieOption).json(
+    return res.status(statusCode).cookie(cookieGlobals.adminLoginToken, null, cookieOption).json(
         {
             statusCode,
             message
         })
+}
+
+export async function endUserCookieResponse(res: Response, statusCode:number, message: string) {
+    const cookieOption = await endCookieLife()
+    return res.status(statusCode).cookie(cookieGlobals.userLoginToken, null, cookieOption).json({
+        statusCode,
+        message
+    })
 }

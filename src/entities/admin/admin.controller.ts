@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from 'express'
 import asyncHandler from 'express-async-handler'
 import { comparePassword } from '../../common/auth/bcrypt'
 import JwtUtils from '../../common/auth/jwt'
-import {  cookieOption, endCookieResponse } from '../../common/cookie/cookie.utils'
+import { cookieGlobals, cookieOption, endAdminCookieResponse } from '../../common/cookie/cookie.utils'
 import { prepareRequest } from '../../common/request/request.utils'
 import { deleteModel, getModel, getModels, restoreModel, saveModel, updateModel } from '../../utils/crud'
 import { createRandomAdmins } from '../../utils/seed'
@@ -51,7 +51,7 @@ export const getAdminById = asyncHandler(async (req: Request, res: Response): Pr
 export const addAdmin = asyncHandler(async (req: Request, res: Response): Promise<any> =>  {
     const { body } = req
     const { success, statusCode } = await saveModel(Admin, {...body})
-    const responseData = { success, statusCode , message: 'Амжилттай нэмлээ!' }
+    const responseData = { success, statusCode , message: 'Админ Амжилттай нэмлээ!' }
     return res.status(201).json(responseData)
 })
 
@@ -96,7 +96,7 @@ export const adminLogin = asyncHandler(async (req:Request, res: Response):Promis
     if (!admin.success) throw new Error(admin.message)
 
     const isValidPassword = await comparePassword(password, admin.data.password)
-    const token = isValidPassword ? JwtUtils.createToken({ email }) : null
+    const token = isValidPassword ? JwtUtils.createToken(admin.data) : null
     
     const responseData = {
         success: isValidPassword ? true : false,
@@ -104,11 +104,11 @@ export const adminLogin = asyncHandler(async (req:Request, res: Response):Promis
         message: isValidPassword ? 'Системд нэвтэрлээ' : 'Нууц үгээ зөв оруулна уу',
         token
     }
-    return res.status(200).cookie('login-token', token, cookieOption).json(responseData)
+    return res.status(200).cookie(cookieGlobals.adminLoginToken, token, cookieOption).json(responseData)
 })
 
 export const logout =  async (req:Request, res: Response, next: NextFunction):Promise<any> => {
-    await endCookieResponse(res, 200, 'Системээс гарлаа!')
+    await endAdminCookieResponse(res, 200, 'Системээс гарлаа!')
 }
 
 export async function getAdminSeeds(req:Request, res: Response):Promise<Response> {
