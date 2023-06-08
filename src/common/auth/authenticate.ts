@@ -12,7 +12,7 @@ function authenticate(req: Request, res: Response, next: NextFunction): void {
     if(!authHeader || !authHeader.startsWith('Bearer ')) {
         res.status(401).json({
             statusCode: 401,
-            message: 'Системд нэвтэрнэ үү!'
+            message: 'Token дамжуулна уу!'
         })
         return
     }
@@ -50,11 +50,12 @@ async function checkLoggedUser(decodedToken:any):Promise<any | null | undefined>
 export function authorization(...roles:Role[]) {
 
     return (req:Request, res:Response, next:NextFunction) => {
-        console.log(...roles)
-        console.log(req.body.loggedAdminOrUserRole)
-        if(!roles.includes(req.body.loggedAdminOrUserRole)) {
-            res.status(403).json({ message: 'Таны эрх ['+ req.body.loggedAdminOrUserRole + ' ]. Энэ үйлдлийг хийхэд эрх хүрэлцэхгүй' })
-            return
+        const loggedAdminOrUserRole:Role = req.body.loggedAdminOrUserRole
+        if(loggedAdminOrUserRole !== 'super-admin'){
+            if(!roles.includes(loggedAdminOrUserRole)) {
+                res.status(403).json({ message: 'Таны эрх ['+ loggedAdminOrUserRole + ' ]. Энэ үйлдлийг хийхэд эрх хүрэлцэхгүй' })
+                return
+            }
         }
         next()
     }

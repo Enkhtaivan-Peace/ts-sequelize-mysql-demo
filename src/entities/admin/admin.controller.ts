@@ -103,7 +103,7 @@ export const adminLogin = asyncHandler(async (req:Request, res: Response):Promis
         email: admin.data.email,
         role: admin.data.role,
     }
-    console.log('tokenPayload',tokenPayload)
+    // console.log('tokenPayload',tokenPayload)
     const token = isValidPassword ? JwtUtils.createToken(tokenPayload) : null
     
     const responseData = {
