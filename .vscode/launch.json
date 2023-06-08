@@ -7,11 +7,15 @@
         {
             "type": "node",
             "request": "launch",
-            "name": "Launch Program",
+            "name": "Debug Typescript",
             "skipFiles": [
                 "<node_internals>/**"
             ],
-            "program": "${workspaceFolder}\\build\\entities\\admin\\admin.controller.js",
+            "program": "${file}",
+            "args": ["--disable-source-maps"],
+            "cwd": "${workspaceFolder}",
+            "runtimeArgs": ["-r", "ts-node/register", "-r", "tsconfig-paths/register"],
+            "console": "internalConsole",
             "outFiles": [
                 "${workspaceFolder}/**/*.js"
             ]

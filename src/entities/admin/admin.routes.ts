@@ -1,12 +1,12 @@
 import { Router, Express } from 'express'
-import authenticate from '../../common/auth/authenticate'
+import authenticate, { authorization } from '../../common/auth/authenticate'
 import { addAdmin, getAdmins,getAdminById,editAdminById,deleteAdmin, getAdminSeeds, adminLogin,logout, restoreDeletedAdmin } from './admin.controller'
 const router = Router()
 
 router.route('/login').post(adminLogin)
 router.route('/logout').get(logout)
-router.route('/').post(authenticate,addAdmin)
-router.route('/').get(authenticate, getAdmins)
+router.route('/').post(authenticate, addAdmin)
+router.route('/').get(authenticate, authorization('super-admin', 'observer'), getAdmins)
 router.route('/:id').get(authenticate, getAdminById)
 router.route('/:id').put(authenticate,editAdminById)
 router.route('/:id').delete(authenticate,deleteAdmin)

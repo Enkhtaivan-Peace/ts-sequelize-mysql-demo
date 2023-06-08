@@ -35,6 +35,7 @@
         "no-template-curly-in-string":"error",
         "no-unexpected-multiline": "error",
         "no-useless-escape": "off",
+        "no-debugger": "off",
         "arrow-body-style": ["error", "as-needed"],
         "block-scoped-var": "error",
         "camelcase": "off",

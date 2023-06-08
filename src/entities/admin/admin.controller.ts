@@ -10,6 +10,7 @@ import { Admin } from './admin.model'
 
 export const getAdmins = asyncHandler(async (req: Request, res: Response): Promise<any> => {
     const queryObj = { ...req.query }
+    console.log('req.body', req.body)
     const { query, paginate } = await prepareRequest(queryObj, Admin)
     const where = { ...query,attributes: { exclude: ['password'] } }
     const { data, success, statusCode } = await getModels(Admin, where)
@@ -96,7 +97,14 @@ export const adminLogin = asyncHandler(async (req:Request, res: Response):Promis
     if (!admin.success) throw new Error(admin.message)
 
     const isValidPassword = await comparePassword(password, admin.data.password)
-    const token = isValidPassword ? JwtUtils.createToken(admin.data) : null
+    const tokenPayload = {
+        id: admin.data.id,
+        name: admin.data.name,
+        email: admin.data.email,
+        role: admin.data.role,
+    }
+    console.log('tokenPayload',tokenPayload)
+    const token = isValidPassword ? JwtUtils.createToken(tokenPayload) : null
     
     const responseData = {
         success: isValidPassword ? true : false,
@@ -104,7 +112,7 @@ export const adminLogin = asyncHandler(async (req:Request, res: Response):Promis
         message: isValidPassword ? 'Системд нэвтэрлээ' : 'Нууц үгээ зөв оруулна уу',
         token
     }
-    return res.status(200).cookie(cookieGlobals.adminLoginToken, token, cookieOption).json(responseData)
+    return res.status(responseData.statusCode).cookie(cookieGlobals.adminLoginToken, token, cookieOption).json(responseData)
 })
 
 export const logout =  async (req:Request, res: Response, next: NextFunction):Promise<any> => {

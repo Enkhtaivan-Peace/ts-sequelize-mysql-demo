@@ -24,7 +24,7 @@ export async function prepareRequest(queryObj:any = {}, model:any, where?:any): 
 
     if (select) select = select.split(' ');
     ['select', 'sort', 'page', 'limit', 'search'].forEach((el) => delete queryObj[el])
-
+ 
     const paginate = await pagination(page, limit, model, where)
     const whereClause = { ...queryObj, ...where }
     const query = { offset: paginate.start - 1, limit, where: { ...whereClause }, attributes:{},order:'',search: {} }

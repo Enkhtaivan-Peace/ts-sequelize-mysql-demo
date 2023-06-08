@@ -2,25 +2,37 @@ import { Request, Response } from 'express'
 import { createRandomUsers } from '../../utils/seed'
 import asyncHandler from 'express-async-handler'
 import { User } from './user.model'
-import { getModel } from '../../utils/crud'
+import { getModel, getModels, saveModel } from '../../utils/crud'
 import { comparePassword } from '../../common/auth/bcrypt'
 import JwtUtils from '../../common/auth/jwt'
 import { cookieOption, endUserCookieResponse } from '../../common/cookie/cookie.utils'
+import { prepareRequest } from '../../common/request/request.utils'
 
 export const getUsers = asyncHandler(async (req: Request, res: Response): Promise<any> => {
-    const allDogs: User[] = await User.findAll()
-    return res.status(200).json(allDogs)
+    const queryObj = {...req.query}
+    const { query, paginate } = await prepareRequest(queryObj, User)
+    console.log(query)
+    const where = { ...query,attributes: { exclude: ['password'] } }
+    const { data, success, statusCode } = await getModels(User, where)
+    const responseData = { success, statusCode, data, paginate }
+    return res.status(200).json(responseData)
 })
 
 export const getUserById =  asyncHandler(async (req: Request, res: Response): Promise<any> => {
     const { id } = req.params
-    const dog: User | null = await User.findByPk(id)
-    return res.status(200).json(dog)
+    const where = { where: { id },  attributes: { exclude: ['password']}}
+    const { data, success, statusCode, message } = await getModel(User, where)
+    const responseData = { success, statusCode, message: success ? 'дэлгэрэнгүй': message, data }
+    return res.status(statusCode).json(responseData)
 })
 
+
 export const addUser = asyncHandler(async (req: Request, res: Response): Promise<any> =>  {
-    const dog: User = await User.create({ ...req.body })
-    return res.status(201).json(dog)
+    const { body } = req
+    const { success, statusCode } = await saveModel(User, {...body})
+    console.log(success, statusCode)
+    const responseData = { success, statusCode , message: 'Хэрэглэгч Амжилттай нэмлээ!' }
+    return res.status(201).json(responseData)
 })
 
 export const editUserById = asyncHandler(async (req: Request, res: Response): Promise<any> =>  {
@@ -49,14 +61,20 @@ export const loginUser = asyncHandler(async (req:Request, res: Response) :Promis
     const user = await getModel(User, where)
     if (!user.success) throw new Error(user.message)
     const isValidPassword = await comparePassword(password, user.data.password)
-    const token = isValidPassword ? JwtUtils.createToken({ email }) : null
+    const tokenPayload = {
+        id: user.data.id,
+        name: user.data.name,
+        email: user.data.email,
+    }
+    const token = isValidPassword ? JwtUtils.createToken(tokenPayload) : null
+   
     const responseData = {
         success: isValidPassword ? true : false,
         statusCode: isValidPassword ? 200 : 400,
         message: isValidPassword ? 'Хэрэглэгч системд нэвтэрлээ' : 'Нууц үгээ зөв оруулна уу',
         token
     }
-    return res.status(200).cookie('user-login-token',token, cookieOption).json(responseData)
+    return res.status(responseData.statusCode).cookie('user-login-token',token, cookieOption).json(responseData)
 })
 
 export const logoutUser = asyncHandler(async (req:Request, res: Response): Promise<any> => {
