@@ -1,10 +1,11 @@
 import { Router, Express } from 'express'
-import { addUser, getUsers,getUserById,editUserById,deleteUser, getUserSeeds, loginUser, logoutUser } from './user.controller'
+import { addUser, getUsers,getUserById,editUserById,deleteUser, getUserSeeds, loginUser, logoutUser, refresh } from './user.controller'
 import authenticate, { authorization } from '../../common/auth/authenticate'
 const router = Router()
 
 router.route('/login').post(loginUser)
 router.route('/logout').get(logoutUser)
+router.route('/refreshToken').post(refresh)
 router.route('/').post(authenticate, addUser)
 router.route('/').get(authenticate, authorization('editor', 'observer'), getUsers)
 router.route('/:id').get(authenticate, getUserById)

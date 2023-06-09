@@ -67,15 +67,43 @@ export const loginUser = asyncHandler(async (req:Request, res: Response) :Promis
         email: user.data.email,
     }
     const token = isValidPassword ? JwtUtils.createToken(tokenPayload) : null
-   
+    const refreshToken = isValidPassword ? JwtUtils.createRefreshToken(tokenPayload) : null
     const responseData = {
         success: isValidPassword ? true : false,
         statusCode: isValidPassword ? 200 : 400,
         message: isValidPassword ? 'Хэрэглэгч системд нэвтэрлээ' : 'Нууц үгээ зөв оруулна уу',
         token
     }
-    return res.status(responseData.statusCode).cookie('user-login-token',token, cookieOption).json(responseData)
+
+    req.cookies.userRefreshToken = refreshToken
+    res.cookie('userRefreshToken', refreshToken, cookieOption)
+    res.cookie('userLoginToken', token, cookieOption)
+    return res.status(responseData.statusCode).json(responseData)
 })
+
+export const refresh = async (req:Request, res: Response): Promise<any> => {
+    try{
+        // const refreshToken = req.cookies['userRefreshToken'] ажиллахгүй бна
+        const refreshToken = req.body.refreshToken
+        console.log(refreshToken)
+        const decodedRefreshToken:any = await JwtUtils.verifyRefresh(refreshToken)
+        const payloadRefreshToken = {
+            id: decodedRefreshToken.id,
+            name: decodedRefreshToken.name,
+            email: decodedRefreshToken.email
+        }
+        console.log(decodedRefreshToken)
+        if(!decodedRefreshToken) {
+            return res.status(401).json({ message: 'tokenPayload байхгүй' })
+        }
+        const newToken = JwtUtils.createToken(payloadRefreshToken)
+        console.log(newToken)
+        res.cookie('userLoginToken', newToken, cookieOption)
+        return res.status(200).json({ message: 'токен шинэчлэгдлээ!' })
+    }catch(e: any){
+        return res.status(401).json({ message: 'no refresh token found' })
+    }
+}
 
 export const logoutUser = asyncHandler(async (req:Request, res: Response): Promise<any> => {
     await endUserCookieResponse(res, 200, 'Хэрэглэгч системээс гарлаа!')
