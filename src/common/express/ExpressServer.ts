@@ -5,7 +5,6 @@ import file from '../file/file'
 import logger from '../logger/morgan'
 import globalCors from '../cors/cors'
 import request from '../request/request'
-import response from '../response/response'
 import cookie from '../cookie/cookie'
 import securities from '../security/security'
 import { categoryRoutes } from '../../entities/category/category.routes'
@@ -13,7 +12,6 @@ import { courseRoutes } from '../../entities/course/course.routes'
 import { userRoutes } from '../../entities/user/user.routes'
 import { adminRoutes } from '../../entities/admin/admin.routes'
 import { error } from '../error/error'
-import cors from 'cors'
 
 export class ExpressServer {
     private app: Express
@@ -37,7 +35,6 @@ export class ExpressServer {
         logger(this.app)
         globalCors(this.app)
         request(this.app)
-        // response(this.app)
         cookie(this.app)
         securities(this.app)
     }
