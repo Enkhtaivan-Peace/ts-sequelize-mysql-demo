@@ -1,6 +1,6 @@
 import cors from 'cors'
 import { Express } from 'express'
-const whiteList:Array<string> = ['http://localhost:3000', 'http://localhost:8001']
+const whiteList:Array<string> = ['http://localhost:3000', 'http://localhost:8000']
 
 const corsOptions = {
     origin: function (origin:any, callback:Function) {
@@ -12,9 +12,11 @@ const corsOptions = {
         } else {
             callback(new Error('cors - оор хандахыг хориглосон'))
         }
-    }
+    },
+    credentials: true,
 }
 
 export default function globalCors(app: Express) {
     app.use(cors(corsOptions))
+    app.options('http://localhost:3000', cors())
 }

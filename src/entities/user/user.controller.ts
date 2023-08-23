@@ -59,13 +59,22 @@ export const loginUser = asyncHandler(async (req:Request, res: Response) :Promis
     if (!email || !password) throw new Error('Имэйл эсвэл нууц үг илгээгээгүй байна')
     const where = { where: { email: email } }
     const user = await getModel(User, where)
-    if (!user.success) throw new Error(user.message)
+    console.log('user', user)
+    if(user.statusCode === 404) {
+        return res.status(404).json({ message: 'ийм хэрэглэгч байхгүй' })
+    }
+
+    if (!user.success) throw new Error('ene yu we' + user.message)
+   
     const isValidPassword = await comparePassword(password, user.data.password)
+   
+    //jwt token руу хэрэглэгчийн мэдээллийг шигтгэж өгч бна
     const tokenPayload = {
         id: user.data.id,
         name: user.data.name,
         email: user.data.email,
     }
+   
     const token = isValidPassword ? JwtUtils.createToken(tokenPayload) : null
     const refreshToken = isValidPassword ? JwtUtils.createRefreshToken(tokenPayload) : null
     const statusCode = isValidPassword ? 200 : 400
