@@ -68,9 +68,9 @@ export const loginUser = asyncHandler(async (req:Request, res: Response) :Promis
     }
     const token = isValidPassword ? JwtUtils.createToken(tokenPayload) : null
     const refreshToken = isValidPassword ? JwtUtils.createRefreshToken(tokenPayload) : null
+    const statusCode = isValidPassword ? 200 : 400
     const responseData = {
         success: isValidPassword ? true : false,
-        statusCode: isValidPassword ? 200 : 400,
         message: isValidPassword ? 'Хэрэглэгч системд нэвтэрлээ' : 'Нууц үгээ зөв оруулна уу',
         token
     }
@@ -78,7 +78,7 @@ export const loginUser = asyncHandler(async (req:Request, res: Response) :Promis
     req.cookies.userRefreshToken = refreshToken
     res.cookie('userRefreshToken', refreshToken, cookieOption)
     res.cookie('userLoginToken', token, cookieOption)
-    return res.status(responseData.statusCode).json(responseData)
+    return res.status(statusCode).json(responseData)
 })
 
 export const refresh = async (req:Request, res: Response): Promise<any> => {
