@@ -1307,3 +1307,4 @@
 ::1 - - [29/Aug/2023:03:11:21 +0000] "POST /api/v1/users/login HTTP/1.1" 404 54 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36"
 ::1 - - [29/Aug/2023:03:11:52 +0000] "OPTIONS /api/v1/users/login HTTP/1.1" 204 0 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36"
 ::1 - - [29/Aug/2023:03:11:52 +0000] "POST /api/v1/users/login HTTP/1.1" 200 307 "http://localhost:3000/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36"
+::1 - - [18/Sep/2023:03:23:16 +0000] "GET /api/v1/admins/seeds HTTP/1.1" 200 1121 "-" "PostmanRuntime/7.32.3"

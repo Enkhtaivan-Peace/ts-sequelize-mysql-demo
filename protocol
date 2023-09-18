@@ -1,1 +1,5 @@
 debug хийхдээ project - оо унтраана, дараа нь debug хийх товчин дээр дарж debug - горимоор асаана
+
+DB_USER=root
+DB_PASS=""
+DB_NAME="ts-sequelize-mysql-demo"

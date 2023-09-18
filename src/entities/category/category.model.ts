@@ -7,7 +7,7 @@ import { Course } from '../course/course.model'
 	 freezeTableName: true,
 	 paranoid: true
 })
-export class Category extends Model<Category> {
+export class Category extends Model {
 
   @Length({ msg: 'Нэрний урт 3-30 урттай байх ёстой', min: 3, max: 30})
   @Column({
