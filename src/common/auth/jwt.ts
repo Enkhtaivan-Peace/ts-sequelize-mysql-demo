@@ -4,6 +4,8 @@ dotenv.config()
 class JwtUtils {
     static readonly SECRET_KEY = process.env.ACCESS_TOKEN_SECRET!
     static readonly REFRESH_TOKEN_SECRET_KEY = process.env.REFRESH_TOKEN_SECRET!
+    
+
     static createToken(payload: Record<string, unknown>): string {
         try{
             const token = jwt.sign(payload, this.SECRET_KEY, {  expiresIn: '1h' })

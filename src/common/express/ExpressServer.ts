@@ -1,4 +1,5 @@
 import express, { Express } from 'express'
+import http, { Server as HttpServer } from 'http'
 import { start } from './core'
 import { cache } from '../cache/redis'
 import file from '../file/file'
@@ -15,18 +16,24 @@ import { error } from '../error/error'
 
 export class ExpressServer {
     private app: Express
+    private httpServer: HttpServer
     private port: number | string
 
     constructor(port: number | string) {
         this.app = express()
+        this.httpServer = http.createServer(this.app)
         this.port = port
         this.middlewares()
         this.allApis()
         this.errorHandlers()
     }
 
+    public getHttpServer():HttpServer {
+        return this.httpServer
+    }
+
     public startServer(): void {
-        void start(this.app, this.port)
+        void start(this.httpServer, this.port)
     }
 
     public middlewares() {
