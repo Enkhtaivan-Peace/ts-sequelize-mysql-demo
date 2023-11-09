@@ -7,6 +7,8 @@ import { faker } from '@faker-js/faker'
 // import { categories } from './seeds/categorySeeds'
 // import { courses } from './seeds/courseSeeds'
 // import { users } from './seeds/usersSeeds'
+// import { Todo } from '../entities/todo/todo.model'
+// import { todos } from './seeds/todoSeeds'
 
 //to avoid eslint no-unused-vars
 
@@ -88,6 +90,22 @@ export function createRandomCourses(numberOfRecords: number) :any {
     }
     return categories
 }
+export function createRandomTodo():any {
+    return {
+        name: faker.commerce.productName(),
+        description: faker.lorem.sentences(),
+        photo: faker.image.image(),
+        isCompleted: false,
+    }
+}
+
+export function createRandomTodos(numberOfRecords: number) :any {
+    const todos: any = []
+    for(let i = 1; i <= numberOfRecords; i ++) {
+        todos.push({ id: i, ...createRandomTodo()})
+    }
+    return todos
+}
 
 function generateUniqueSlug() {
     const usedSlugs = new Set()
@@ -106,5 +124,6 @@ export async function runSeeds() {
     // users.map(user => User.create(user))
     // categories.map(category =>  Category.create(category))
     // courses.map(course => Course.create(course))
+    // todos.map(todo => Todo.create(todo))
 }
 

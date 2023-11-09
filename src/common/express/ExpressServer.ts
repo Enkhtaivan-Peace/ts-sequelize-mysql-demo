@@ -13,6 +13,7 @@ import { courseRoutes } from '../../entities/course/course.routes'
 import { userRoutes } from '../../entities/user/user.routes'
 import { adminRoutes } from '../../entities/admin/admin.routes'
 import { error } from '../error/error'
+import { todoRoutes } from '../../entities/todo/todo.routes'
 
 export class ExpressServer {
     private app: Express
@@ -47,6 +48,7 @@ export class ExpressServer {
     }
 
     public allApis() {
+        todoRoutes(this.app)
         categoryRoutes(this.app)
         courseRoutes(this.app)
         userRoutes(this.app)

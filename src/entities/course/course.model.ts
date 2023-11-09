@@ -50,12 +50,12 @@ export class Course extends Model {
 	 })
 	    seen!: number
 	
-		@Column({
-		    type: DataType.STRING(255),
-		    allowNull: true,
-		    defaultValue: 'no-photo.jpg'
-		})
-		    photo!:string
+	@Column({
+	    type: DataType.STRING(255),
+	    allowNull: true,
+	    defaultValue: 'no-photo.jpg'
+	})
+	    photo!:string
 	
 	@Column({
 	    type: DataType.STRING(255),

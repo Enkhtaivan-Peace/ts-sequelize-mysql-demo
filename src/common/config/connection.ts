@@ -1,6 +1,7 @@
 // @/connection.ts
 import { Sequelize } from 'sequelize-typescript'
 import dotenv from 'dotenv'
+import { Todo } from '../../entities/todo/todo.model'
 import { Course } from '../../entities/course/course.model'
 import { User } from '../../entities/user/user.model'
 import { Admin } from '../../entities/admin/admin.model'
@@ -14,7 +15,7 @@ const connection = new Sequelize({
     password: process.env.DB_PASS,
     database: process.env.DB_NAME,
     logging: false,
-    models: [ User, Admin, Category ,Course ],
+    models: [ User, Admin, Category ,Course, Todo ],
     pool: {
         max: 10,
         min: 0,
