@@ -1,4 +1,4 @@
 
 export function chatRoom() {
-    console.log('this is chat room');
+    console.log('this is chat room')
 }
