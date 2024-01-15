@@ -1,6 +1,19 @@
 import * as redis from 'redis'
 
-const client = redis.createClient()
+export const client = redis.createClient()
+
+export class RedisService {
+    private redis
+    constructor() {
+        this.redis = redis.createClient()
+    }
+
+    public getRedis() {
+        return this.redis
+    }
+}
+
+
 
 export function cache() {
     client.on('connect', () => {

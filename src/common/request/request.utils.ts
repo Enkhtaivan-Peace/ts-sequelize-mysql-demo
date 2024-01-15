@@ -1,5 +1,8 @@
+import { Op } from 'sequelize'
+
 export async function pagination(page:any, limit:any, model:any, paginateWhere:any):Promise<any> {
     const convertedWhere = paginateWhere ? { where: { ...paginateWhere } } : ''
+    // const convertedWhere = { where: {  } }
     const total = await model.count({ ...convertedWhere })
     const pageCount = Math.ceil(total / limit)
     const start = (page - 1) * limit + 1
@@ -15,19 +18,24 @@ export async function pagination(page:any, limit:any, model:any, paginateWhere:a
 }
 
 
-export async function prepareRequest(queryObj:any = {}, model:any, where?:any): Promise<any> {
+export async function prepareRequest(queryObj:any = {}, model:any): Promise<any> {
     const page = parseInt(queryObj.page) || 1
     const limit = parseInt(queryObj.limit) || 100
     const sort = queryObj.sort
     let select = queryObj.select
     const search = queryObj.search
+    console.log('aaaa', queryObj)
+
+    const filterFieldName = queryObj.search ? queryObj.searchField : 'name'
+    const filterWhere = search ? { [filterFieldName]: { [Op.like]: `%${search}%` } } : { }
+    const paginate = await pagination(page, limit, model, filterWhere)
 
     if (select) select = select.split(' ');
-    ['select', 'sort', 'page', 'limit', 'search'].forEach((el) => delete queryObj[el])
- 
-    const paginate = await pagination(page, limit, model, where)
-    const whereClause = { ...queryObj, ...where }
-    const query = { offset: paginate.start - 1, limit, where: { ...whereClause }, attributes:{},order:'',search: {} }
+    ['select', 'sort', 'page', 'limit', 'search', 'searchField'].forEach((el) => delete queryObj[el])
+
+    const whereClause = { ...queryObj }
+    
+    const query = { offset: paginate.start - 1, limit, where: { ...whereClause, ...filterWhere }, attributes:{}, order:'',search: {} }
 
     if (select) query.attributes = select
     if (sort) {
@@ -38,5 +46,6 @@ export async function prepareRequest(queryObj:any = {}, model:any, where?:any): 
     }
 
     if (search) query.search = search
+    console.log('queryObj', queryObj)
     return { query, paginate }
 }

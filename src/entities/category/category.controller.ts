@@ -27,9 +27,9 @@ export async function editCategoryById(req: Request, res: Response): Promise<Res
 
 export async function deleteCategory(req: Request, res: Response): Promise<Response> {
     const { id } = req.params
-    const deletedDog: Category | null = await Category.findByPk(id)
+    const deletedCategory: Category | null = await Category.findByPk(id)
     await Category.destroy({ where: { id } })
-    return res.status(200).json(deletedDog)
+    return res.status(200).json(deletedCategory)
 }
 
 export async function getCategorySeeds(req:Request, res: Response):Promise<Response> {

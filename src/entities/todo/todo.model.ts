@@ -23,13 +23,14 @@ export class Todo extends Model {
 	@Length({ msg: 'Сургалтын тайлбарын урт 2-10000 урттай байх ёстой', min: 2, max: 10000 })
 	@Column({
 	    type: DataType.TEXT,
-	    allowNull: false
+	    allowNull: false,
 	})
 	    description!: string
 	
 	@Column({
 	    type: DataType.BOOLEAN,
 	    allowNull: false,
+	    defaultValue: false
 	})
 	    isCompleted!: boolean
 	

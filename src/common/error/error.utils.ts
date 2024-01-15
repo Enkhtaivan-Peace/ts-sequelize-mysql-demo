@@ -1,4 +1,3 @@
-
 export function unhandledRejection(error:any) {
     // const { name, message, errors } = error
     const generatedError = calcError(error)
@@ -7,10 +6,12 @@ export function unhandledRejection(error:any) {
 
 export function uncaughtException(error:any, origin:any) {
     console.log('uncaughtException', error)
+    const generatedError = calcError(error)
+    throw new Error(generatedError.sqlMessage)
 }
 
 export function calcError(error:any) {
-    // console.log('erNUM:aaaaaaaaaaaaaa', error)
+    console.log('erNUM:aaaaaaaaaaaaaa', error)
     if (error.name === 'JsonWebTokenError' && error.message === 'invalid token') {
         error.message = 'Буруу токен дамжуулсан байна!'
         error.statusCode = 400
@@ -35,6 +36,18 @@ export function calcError(error:any) {
         const errorItem = getErrorItem(error.errors)
         errorItem.statusCode = 400
         return errorItem
+    }
+    if(error.name === 'SequelizeDatabaseError') {
+        if(error.original.code === 'ER_BAD_FIELD_ERROR') {
+            console.log('original',error.original)
+            const code = error.original.code
+            const sqlMessage = error.original.sqlMessage
+
+            return {
+                code,
+                sqlMessage
+            }
+        }
     }
     return error
 }

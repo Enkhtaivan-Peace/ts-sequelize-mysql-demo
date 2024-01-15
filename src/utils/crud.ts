@@ -1,7 +1,6 @@
 
 export async function saveModel(model:any, newData:any) {
     const data = await model.create(newData)
-    console.log('data', data)
     if (!data) return { data: null, success: false, statusCode: 500 }
     return { data, success: true, statusCode: 200 }
 }
