@@ -4,7 +4,7 @@
   "description": "",
   "main": "main.js",
   "scripts": {
-    "start": "npm run build && node ./build/main.js",
+    "start": "node ./build/main.js",
     "build": "rimraf ./build && tsc",
     "dev": "nodemon src/main.ts",
     "dev:debug": "nodemon --config nodemon.json --inspect src/main.ts",
