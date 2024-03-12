@@ -1,0 +1,4 @@
+
+энэ зам руу орно:  D:\program files\xampp\apache\bin> 
+
+энэ командыг ажиллуулна: .\ab.exe -n 1000000 -c 10000 http://localhost:8001/api/v1/todos
