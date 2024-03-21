@@ -10,26 +10,29 @@ import {
 } from '../../utils/crud'
 import { createRandomTodos } from '../../utils/seed'
 import { Todo } from './todo.model'
-import { CACHE_KEYS, RedisCache } from '../../common/redis/redis'
+import { CACHE_KEYS, RedisCache, client } from '../../common/redis/redis'
 
 export const getTodos = asyncHandler(
     async (req: Request, res: Response): Promise<any> => {
         const queryOBJ = { ...req.query }
         const { query, paginate } = await prepareRequest(queryOBJ, Todo)
+        console.log('client', client.isReady)
+        if (client.isReady) {
+            const cachedTodos = await RedisCache.getCachedData(CACHE_KEYS.TODOS)
 
-        const cachedTodos = await RedisCache.getCachedData(CACHE_KEYS.TODOS)
-
-        if (cachedTodos) {
-            return res.status(200).json({
-                success: true,
-                message: 'redis cache - ээс  Todos илгээлээ',
-                data: cachedTodos,
-                paginate,
-            })
+            if (cachedTodos) {
+                return res.status(200).json({
+                    success: true,
+                    message: 'redis cache - ээс  Todos илгээлээ',
+                    data: cachedTodos,
+                    paginate,
+                })
+            }
         }
-
         const { data, success, statusCode, message } = await getModels(Todo, query)
-        await RedisCache.setCacheData({ cacheKey: CACHE_KEYS.TODOS, data })
+        if (client.isReady) {
+            await RedisCache.setCacheData({ cacheKey: CACHE_KEYS.TODOS, data })
+        }
 
         const responseData = {
             success,

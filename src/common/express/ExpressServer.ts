@@ -1,7 +1,7 @@
 import express, { Express } from 'express'
 import http, { Server as HttpServer } from 'http'
 import { start } from './core'
-import { cache } from '../cache/redis'
+// import { cache } from '../cache/redis'
 import file from '../file/file'
 import logger from '../logger/morgan'
 import globalCors from '../cors/cors'
@@ -29,7 +29,7 @@ export class ExpressServer {
         this.errorHandlers()
     }
 
-    public getHttpServer():HttpServer {
+    public getHttpServer(): HttpServer {
         return this.httpServer
     }
 
@@ -38,7 +38,7 @@ export class ExpressServer {
     }
 
     public middlewares() {
-        cache()
+    // cache()
         file(this.app, express)
         logger(this.app)
         globalCors(this.app)
@@ -56,8 +56,8 @@ export class ExpressServer {
     }
 
     public errorHandlers() {
-        //errors
-        // apis - ийн дараа error middleware - ийг тавьж өгөх хэрэгтэй
+    //errors
+    // apis - ийн дараа error middleware - ийг тавьж өгөх хэрэгтэй
         error(this.app)
     }
 }

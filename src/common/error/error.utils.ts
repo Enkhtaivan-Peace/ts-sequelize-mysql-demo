@@ -1,17 +1,23 @@
-export function unhandledRejection(error:any) {
+export function unhandledRejection(error: any) {
     // const { name, message, errors } = error
     const generatedError = calcError(error)
     throw new Error(generatedError.message)
 }
 
-export function uncaughtException(error:any, origin:any) {
+export function uncaughtException(error: any, origin: any) {
     console.log('uncaughtException', error)
     const generatedError = calcError(error)
     throw new Error(generatedError.sqlMessage)
 }
 
-export function calcError(error:any) {
+export function calcError(error: any) {
     console.log('erNUM:aaaaaaaaaaaaaa', error)
+    if (error === 'read ECONNRESET') {
+        console.log('bbbb', error.code)
+        error.message = 'Redis not connected!!!'
+        error.statusCode = 500
+        return error
+    }
     if (error.name === 'JsonWebTokenError' && error.message === 'invalid token') {
         error.message = 'Буруу токен дамжуулсан байна!'
         error.statusCode = 400
@@ -37,15 +43,15 @@ export function calcError(error:any) {
         errorItem.statusCode = 400
         return errorItem
     }
-    if(error.name === 'SequelizeDatabaseError') {
-        if(error.original.code === 'ER_BAD_FIELD_ERROR') {
-            console.log('original',error.original)
+    if (error.name === 'SequelizeDatabaseError') {
+        if (error.original.code === 'ER_BAD_FIELD_ERROR') {
+            console.log('original', error.original)
             const code = error.original.code
             const sqlMessage = error.original.sqlMessage
 
             return {
                 code,
-                sqlMessage
+                sqlMessage,
             }
         }
     }
@@ -53,22 +59,22 @@ export function calcError(error:any) {
 }
 
 type ErrorItemT = {
-    message: string;
-    path: string;
-    value:string;
-    statusCode?:number;
-}
+  message: string;
+  path: string;
+  value: string;
+  statusCode?: number;
+};
 
-function getErrorItem(errors: Array<any>){
-    const item:ErrorItemT  = {
+function getErrorItem(errors: Array<any>) {
+    const item: ErrorItemT = {
         message: '',
         path: '',
-        value: ''
+        value: '',
     }
-    for(const error of errors) {
-        item.message = error.message,
-        item.path = error.path,
-        item.value = error.value
+    for (const error of errors) {
+        (item.message = error.message),
+        (item.path = error.path),
+        (item.value = error.value)
     }
     return item
 }
