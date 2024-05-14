@@ -1,6 +1,6 @@
 FROM node:18 AS deps
 WORKDIR /app
-COPY package.json .
+COPY package*.json .
 RUN npm install
 
 FROM node:18 AS builder
@@ -20,14 +20,14 @@ RUN npm install -g sequelize-cli
 CMD ["node", "./build/main.js"]
 
 
-# FROM node:alpine
+FROM node:alpine
 
-# # WORKDIR /usr/src/app
+# WORKDIR /usr/src/app
 
-# WORKDIR /app
+WORKDIR /app
 
-# COPY ./package.json ./
-# RUN npm install
-# # COPY ./src/main.js ./
+COPY ./package.json ./
+RUN npm install
+# COPY ./src/main.js ./
 
-# CMD ["npm","start"]
+CMD ["npm","start"]
